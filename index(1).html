@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조수현 | 개인 홈페이지</title>
+<meta name="description" content="공주대학교 한문교육과 22학번 조수현의 개인 홈페이지">
+<meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1424" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="조수현">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎧%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f5f9; --surface:#ffffff; --ink:#18203a; --muted:#56607a; --line:#d5dbe6;
+  --music:#2a5fd0; --sport:#c8372d; --study:#1f8a70;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1424; --surface:#182036; --ink:#eef1f8; --muted:#a2aac2; --line:#2b3552;
+    --music:#7ea3f5; --sport:#f08a80; --study:#62c9ad; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1424; --surface:#182036; --ink:#eef1f8; --muted:#a2aac2; --line:#2b3552;
+  --music:#7ea3f5; --sport:#f08a80; --study:#62c9ad; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--music);outline-offset:3px}
+
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(3rem,10vw,5.5rem);line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
+.hero p{font-size:1.15rem;margin:0 0 28px;max-width:30em}
+.hero p.major{font-size:1rem;color:var(--muted);margin-top:-12px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:500;min-height:48px;display:inline-flex;align-items:center;padding:12px 22px;-webkit-tap-highlight-color:transparent;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.85}
+.glyphs{display:flex;justify-content:center;gap:4px;font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(5rem,16vw,9rem);line-height:1;user-select:none}
+.glyphs span:nth-child(1){color:var(--music)}
+.glyphs span:nth-child(2){color:var(--sport);transform:translateY(.18em)}
+.glyphs span:nth-child(3){color:var(--study)}
+
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-family:"Noto Serif KR",serif;font-size:1.6rem;margin:0 0 24px}
+.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card .h{font-family:"Noto Serif KR",serif;font-weight:900;font-size:3rem;line-height:1}
+.card h3{margin:12px 0 4px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.m .h{color:var(--music)} .s .h{color:var(--sport)} .st .h{color:var(--study)}
+.acts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.acts li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+.acts b{min-width:8.5em;font-weight:700}
+.acts span{color:var(--muted)}
+.proj{display:flex;gap:16px;align-items:center;text-decoration:none;transition:border-color .15s}
+.proj:hover{border-color:var(--study)}
+.proj .ic{font-size:2.2rem;line-height:1}
+.proj h3{margin:0 0 2px}
+.proj .go{margin-left:auto;font-weight:500;color:var(--study);white-space:nowrap}
+footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .glyphs{order:-1;justify-content:flex-start}
+  .interests{grid-template-columns:1fr}
+  .acts li{flex-direction:column;gap:2px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1>조수현</h1>
+      <p>공주대학교 한문교육과 22학번 조수현입니다.</p>
+      <p class="major">본과는 한문교육과, 복수전공은 윤리교육과와 문헌정보교육과예요.</p>
+      <div class="mail">
+        <a class="btn" href="mailto:oimay28@naver.com">이메일 보내기</a>
+        <button class="btn ghost" id="copy" type="button">주소 복사</button>
+      </div>
+    </div>
+    <div class="glyphs" aria-hidden="true"><span>樂</span><span>競</span><span>學</span></div>
+  </header>
+
+  <section aria-labelledby="t-int">
+    <h2 id="t-int">관심사</h2>
+    <div class="interests">
+      <article class="card m"><div class="h" aria-hidden="true">樂</div><h3>음악</h3><p>듣는 즐거움</p></article>
+      <article class="card s"><div class="h" aria-hidden="true">競</div><h3>스포츠</h3><p>야구는 LG 트윈스, e-스포츠는 T1</p></article>
+      <article class="card st"><div class="h" aria-hidden="true">學</div><h3>공부 꿀팁</h3><p>사서 임용 공부에 관하여</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-act">
+    <h2 id="t-act">주요 활동</h2>
+    <ul class="acts">
+      <li><b>음악 듣기</b><span>음악</span></li>
+      <li><b>야구·e-스포츠 관람</b><span>LG 트윈스, T1</span></li>
+      <li><b>공부 꿀팁</b><span>사서 임용 공부에 관하여</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-prj">
+    <h2 id="t-prj">내 프로젝트</h2>
+    <a class="card proj" href="https://claude.ai/artifact/9FUVJ3jqQEz6GxN1VeL2tM" target="_blank" rel="noopener">
+      <span class="ic" aria-hidden="true">📚</span>
+      <span><h3>오늘의 공부</h3><p>공부 기록과 할 일을 관리하는 웹 앱</p></span>
+      <span class="go">열기</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="t-con">
+    <h2 id="t-con">연락처</h2>
+    <p><a href="mailto:oimay28@naver.com">oimay28@naver.com</a></p>
+  </section>
+</main>
+<footer><div class="wrap">조수현 · 공주대학교 한문교육과</div></footer>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var b=this,t='oimay28@naver.com';
+  function done(){b.textContent='복사했어요';setTimeout(function(){b.textContent='주소 복사'},1800)}
+  try{navigator.clipboard.writeText(t).then(done,function(){})}catch(e){}
+});
+</script>
+</body>
+</html>
