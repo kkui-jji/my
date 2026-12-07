@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KDC 주류 짝꿍 찾기</title>
+<style>
+:root{--bg:#eef5ff;--card:#fff;--back1:#4b7bec;--back2:#3867d6;--ink:#2b2f3a;--ok:#2ecc71;--panel:#fff;--shadow:rgba(0,0,0,.15);--num:#e8f0ff;--nam:#e6f9ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161b2e;--card:#252c47;--ink:#f0f3fa;--panel:#252c47;--shadow:rgba(0,0,0,.5);--num:#26335c;--nam:#1f4237}}
+:root[data-theme="dark"]{--bg:#161b2e;--card:#252c47;--ink:#f0f3fa;--panel:#252c47;--shadow:rgba(0,0,0,.5);--num:#26335c;--nam:#1f4237}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;min-height:100vh;min-height:100dvh;user-select:none;-webkit-user-select:none;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;padding:14px}
+h1{margin:4px 0 2px;font-size:clamp(22px,5.5vw,32px)}
+.sub{margin:0 0 10px;font-size:14px;opacity:.75;text-align:center}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.stat{background:var(--panel);border-radius:16px;padding:6px 16px;box-shadow:0 3px 8px var(--shadow);text-align:center;min-width:84px}
+.stat small{display:block;font-size:12px;opacity:.7}
+.stat b{font-size:24px}
+button{min-height:44px;font:inherit;font-size:17px;font-weight:700;border:0;border-radius:14px;padding:10px 20px;background:var(--back2);color:#fff;cursor:pointer;box-shadow:0 4px 0 #26489c}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #26489c}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.6vw,12px);width:min(96vw,640px,calc((100dvh - 200px)*1.1));perspective:900px}
+.card{aspect-ratio:1/1.1;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 10px var(--shadow);text-align:center;padding:4px}
+.back{background:linear-gradient(135deg,var(--back1),var(--back2));font-size:clamp(24px,7vw,40px);color:#fff}
+.front{transform:rotateY(180deg)}
+.front.num{background:var(--num)}
+.front.nam{background:var(--nam)}
+.front .big{font-weight:900;font-size:clamp(20px,5.6vw,34px);line-height:1.1}
+.front .nm{font-weight:900;font-size:clamp(15px,4.2vw,24px);line-height:1.15}
+.front .em{font-size:clamp(20px,5.4vw,32px)}
+.front .tag{font-size:clamp(9px,2.2vw,12px);opacity:.6;margin-top:2px}
+.card.matched .front{outline:4px solid var(--ok);animation:pop .5s}
+.card.shake{animation:shake .4s}
+@keyframes pop{50%{transform:rotateY(180deg) scale(1.12)}}
+@keyframes shake{25%{translate:-5px}75%{translate:5px}}
+.msg{margin-top:12px;min-height:30px;font-size:clamp(16px,4vw,20px);font-weight:700;text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+.win{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:6;background:rgba(0,0,0,.35)}
+.win.show{display:flex}
+.win div{background:var(--panel);border-radius:24px;padding:24px 30px;text-align:center;box-shadow:0 10px 30px var(--shadow);max-width:90vw}
+.win h2{margin:0 0 8px;font-size:28px}
+.win p{margin:0 0 16px;font-size:17px}
+@media (max-height:520px){body{padding:6px}h1{font-size:18px;margin:0}.sub{display:none}.bar{margin-bottom:6px;gap:6px}.stat{padding:2px 10px}.stat b{font-size:18px}button{padding:6px 14px;font-size:15px;min-height:36px}.board{width:min(96vw,calc((100dvh - 110px)*1.1))}.msg{margin-top:6px;min-height:22px;font-size:14px}}
+@media (max-width:380px){.stat{min-width:70px;padding:4px 10px}button{padding:8px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<h1>📚 KDC 주류 짝꿍 찾기</h1>
+<p class="sub">분류 번호 카드와 주류 이름 카드를 짝지어 보세요!</p>
+<div class="bar">
+  <div class="stat"><small>점수</small><b id="score">0</b></div>
+  <div class="stat"><small>시도</small><b id="moves">0</b></div>
+  <div class="stat"><small>찾은 짝</small><b id="pairs">0/10</b></div>
+  <button id="restart">🔄 다시 시작</button>
+  <button id="mute" style="background:#6c5ce7;box-shadow:0 4px 0 #4834d4">🔊</button>
+</div>
+<div class="board" id="board"></div>
+<div class="msg" id="msg"></div>
+<canvas id="fx"></canvas>
+<div class="win" id="win"><div><h2>🎉 KDC 주류 완성! 🎉</h2><p id="result"></p><button id="again">한 번 더!</button></div></div>
+
+<script>
+const KDC=[
+  {n:"000",t:"총류",e:"📖"},{n:"100",t:"철학",e:"💭"},{n:"200",t:"종교",e:"🕊️"},
+  {n:"300",t:"사회과학",e:"🏛️"},{n:"400",t:"자연과학",e:"🔬"},{n:"500",t:"기술과학",e:"⚙️"},
+  {n:"600",t:"예술",e:"🎨"},{n:"700",t:"언어",e:"🗣️"},{n:"800",t:"문학",e:"✍️"},{n:"900",t:"역사",e:"🏺"}
+];
+const TOTAL=KDC.length;
+const board=document.getElementById("board"),scoreEl=document.getElementById("score"),movesEl=document.getElementById("moves"),pairsEl=document.getElementById("pairs"),msg=document.getElementById("msg"),win=document.getElementById("win");
+let first=null,lock=false,score=0,moves=0,pairs=0,muted=false;
+
+/* 효과음 */
+let ac;
+function tone(f,d,t="sine",when=0,v=.2){
+  if(muted)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==="suspended")ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+when;
+  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d);}catch(e){}
+}
+const sfx={
+  flip:()=>tone(520,.1,"triangle"),
+  match:()=>{tone(660,.15);tone(880,.2,"sine",.12)},
+  miss:()=>{tone(220,.2,"sawtooth",0,.12);tone(160,.25,"sawtooth",.12,.12)},
+  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,"triangle",i*.14,.22))
+};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(){
+  win.classList.remove("show");
+  first=null;lock=false;score=0;moves=0;pairs=0;update();
+  msg.textContent="번호 카드와 이름 카드를 찾아 짝을 맞춰요!";
+  board.innerHTML="";
+  const cards=[];
+  KDC.forEach(k=>{cards.push({k,type:"num"});cards.push({k,type:"nam"})});
+  shuffle(cards).forEach(o=>{
+    const c=document.createElement("div");c.className="card";c.dataset.n=o.k.n;
+    const front=o.type==="num"
+      ?'<div class="face front num"><div class="big">'+o.k.n+'</div><div class="tag">분류 번호</div></div>'
+      :'<div class="face front nam"><div class="em">'+o.k.e+'</div><div class="nm">'+o.k.t+'</div></div>';
+    c.innerHTML='<div class="face back">📚</div>'+front;
+    c.addEventListener("click",()=>pick(c));board.appendChild(c);
+  });
+}
+function update(){scoreEl.textContent=score;movesEl.textContent=moves;pairsEl.textContent=pairs+"/"+TOTAL}
+
+function pick(c){
+  if(lock||c.classList.contains("flip"))return;
+  c.classList.add("flip");sfx.flip();
+  if(!first){first=c;return}
+  moves++;lock=true;
+  if(first.dataset.n===c.dataset.n){
+    const k=KDC.find(x=>x.n===c.dataset.n);
+    score+=10;pairs++;
+    first.classList.add("matched");c.classList.add("matched");
+    msg.textContent="정답! "+k.n+" = "+k.t+" "+k.e+" (+10점)";
+    setTimeout(sfx.match,300);
+    burstAt(first);burstAt(c);
+    first=null;lock=false;update();
+    if(pairs===TOTAL)setTimeout(finish,800);
+  }else{
+    msg.textContent="앗, 짝이 아니에요! 다시 떠올려 봐요 🤔";
+    const a=first;first=null;
+    setTimeout(()=>{sfx.miss();a.classList.add("shake");c.classList.add("shake")},500);
+    setTimeout(()=>{a.classList.remove("flip","shake");c.classList.remove("flip","shake");lock=false},1000);
+    update();
+  }
+}
+
+function finish(){
+  msg.textContent="🎉 KDC 주류 10개를 모두 맞췄어요!";
+  document.getElementById("result").textContent="점수 "+score+"점 · 시도 "+moves+"번 (시도가 적을수록 잘 외운 거예요!)";
+  win.classList.add("show");sfx.win();confetti();
+}
+
+/* 폭죽 */
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");let parts=[],raf=0;
+const cols=["#ff6b6b","#feca57","#48dbfb","#1dd1a1","#a29bfe","#ff9ff3"];
+function resize(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener("resize",resize);resize();
+function boom(x,y,n,smax){
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,s=3+Math.random()*smax;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:4+Math.random()*6,c:cols[i%cols.length],l:1})}
+  if(!raf)loop();
+}
+function confetti(){
+  for(let b=0;b<9;b++)setTimeout(()=>boom(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.25),150,11),b*300);
+}
+function burstAt(el){const r=el.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,90,10)}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.14;p.vx*=.99;p.l-=.008;
+    cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()});
+  parts=parts.filter(p=>p.l>0);
+  if(parts.length){raf=requestAnimationFrame(loop)}else{raf=0;cx.clearRect(0,0,cv.width,cv.height)}
+}
+
+document.getElementById("restart").onclick=start;
+document.getElementById("again").onclick=start;
+document.getElementById("mute").onclick=e=>{muted=!muted;e.target.textContent=muted?"🔇":"🔊"};
+start();
+</script>
+</body>
+</html>
